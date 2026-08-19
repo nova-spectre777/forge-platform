@@ -1,0 +1,34 @@
+name: polyglot-ci
+on:
+  push:
+  pull_request:
+jobs:
+  cpp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S core-cpp -B core-cpp/build
+      - run: cmake --build core-cpp/build --parallel 2
+      - run: ctest --test-dir core-cpp/build --output-on-failure
+  go:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: {go-version: '1.23.x'}
+      - run: cd control-go && go test ./...
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: cmake -S core-cpp -B core-cpp/build && cmake --build core-cpp/build
+      - run: PYTHONPATH=planner-python FORGE_SCANNER=core-cpp/build/forge-scan python -m unittest discover -s planner-python/tests -p 'test_*.py'
+  typescript:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: cd console-ts && npm run build && npm test

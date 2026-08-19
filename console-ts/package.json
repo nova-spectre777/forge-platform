@@ -1,0 +1,9 @@
+{
+  "name": "forge-console",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test dist/tests/*.test.js"
+  }
+}

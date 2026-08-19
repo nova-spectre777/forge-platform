@@ -1,0 +1,10 @@
+FORGE v0.1 SOURCE MANIFEST
+files=71
+C++_files=8 C++_lines=214
+Go_files=7 Go_lines=262
+HTML_files=1 HTML_lines=1
+Java_files=7 Java_lines=90
+JavaScript_files=1 JavaScript_lines=1
+Python_files=12 Python_lines=300
+Shell_files=3 Shell_lines=45
+TypeScript_files=8 TypeScript_lines=140
